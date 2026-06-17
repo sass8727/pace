@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>PACE — Program Agen Compounding Effect | JavaHoney.id</title>
+<meta name="description" content="Jadi Mitra PACE JavaHoney tanpa ribet jualan & kirim barang. Batch-2 resmi dibuka.">
+<style>
+  :root{
+    --black:#0B0B0B;
+    --black-soft:#141414;
+    --black-card:#181818;
+    --gold:#F5B321;
+    --gold-soft:#FFD571;
+    --gold-dim:#8a6315;
+    --white:#FFFFFF;
+    --off:#C9C6BE;
+    --muted:#8d8a83;
+    --green:#3FBF6F;
+    --red:#E6584A;
+    --line:rgba(245,179,33,0.14);
+    --radius:14px;
+    --serif:'PACE-Serif', Georgia, 'Times New Roman', serif;
+    --sans:'PACE-Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--black);
+    color:var(--white);
+    font-family:var(--sans);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{max-width:100%;display:block;}
+  a{text-decoration:none;color:inherit;}
+  ::selection{background:var(--gold);color:var(--black);}
+
+  /* Subtle grain texture overlay for premium feel */
+  body::before{
+    content:"";
+    position:fixed;inset:0;
+    pointer-events:none;
+    z-index:1;
+    opacity:0.025;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px;}
+
+  .eyebrow{
+    font-size:12px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--gold);
+    font-weight:600;
+  }
+
+  h1,h2,h3{font-family:var(--serif);font-weight:700;letter-spacing:-0.01em;}
+
+  .section-pad{padding:88px 0;}
+  @media(max-width:768px){.section-pad{padding:60px 0;}}
+
+  /* ===== Reveal animation ===== */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1);}
+  .reveal.in{opacity:1;transform:translateY(0);}
+  .reveal-delay-1{transition-delay:.08s;}
+  .reveal-delay-2{transition-delay:.16s;}
+  .reveal-delay-3{transition-delay:.24s;}
+  .reveal-delay-4{transition-delay:.32s;}
+
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1;transform:none;transition:none;}
+    *{animation:none !important;}
+  }
+
+  /* ===== Header ===== */
+  header{
+    position:fixed;top:0;left:0;right:0;
+    z-index:50;
+    background:rgba(11,11,11,0.82);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .header-inner{
+    display:flex;align-items:center;justify-content:space-between;
+    height:68px;
+  }
+  .logo{height:30px;width:auto;}
+  .header-cta{
+    font-size:13px;font-weight:700;
+    padding:10px 18px;
+    border-radius:999px;
+    background:var(--gold);
+    color:var(--black);
+    letter-spacing:0.02em;
+  }
+
+  /* ===== Hero ===== */
+  .hero{
+    position:relative;
+    padding:128px 0 64px;
+    background:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(245,179,33,0.16), transparent 60%),
+      var(--black);
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;
+    bottom:-2px;left:0;right:0;height:140px;
+    background:linear-gradient(to bottom, transparent, var(--black));
+    pointer-events:none;
+  }
+  .badge-pill{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:8px 16px;
+    border-radius:999px;
+    background:rgba(245,179,33,0.1);
+    border:1px solid rgba(245,179,33,0.35);
+    color:var(--gold-soft);
+    font-size:13px;font-weight:600;
+    margin-bottom:24px;
+    animation:pulse-soft 2.8s ease-in-out infinite;
+  }
+  @keyframes pulse-soft{
+    0%,100%{box-shadow:0 0 0 0 rgba(245,179,33,0.0);}
+    50%{box-shadow:0 0 0 6px rgba(245,179,33,0.06);}
+  }
+  .hero h1{
+    font-size:clamp(32px,6.2vw,56px);
+    line-height:1.12;
+    margin-bottom:20px;
+  }
+  .hero h1 .accent{color:var(--gold);}
+  .hero p.sub{
+    font-size:17px;
+    color:var(--off);
+    max-width:640px;
+    margin-bottom:28px;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.05fr 0.95fr;
+    gap:56px;
+    align-items:center;
+  }
+  @media(max-width:900px){
+    .hero-grid{grid-template-columns:1fr;gap:36px;}
+    .hero-grid .hero-media{order:-1;}
+  }
+  .hero-media{
+    position:relative;
+    border-radius:20px;
+    overflow:hidden;
+    border:1px solid var(--line);
+    background:linear-gradient(160deg, rgba(245,179,33,0.08), transparent);
+  }
+  .hero-media img{width:100%;height:auto;}
+
+  .social-proof-badge{
+    display:flex;flex-direction:column;gap:6px;
+    background:linear-gradient(135deg, rgba(245,179,33,0.12), rgba(245,179,33,0.02));
+    border:1px solid rgba(245,179,33,0.3);
+    border-radius:12px;
+    padding:14px 18px;
+    margin-bottom:28px;
+    max-width:420px;
+  }
+  .social-proof-badge span{font-size:13.5px;color:var(--off);font-weight:500;}
+  .social-proof-badge span b{color:var(--gold-soft);font-weight:700;}
+
+  .stat-list{
+    display:flex;flex-direction:column;gap:10px;
+    margin-bottom:32px;
+  }
+  .stat-list .stat-item{
+    display:flex;align-items:center;gap:10px;
+    font-size:15px;color:var(--white);font-weight:600;
+  }
+  .stat-list .stat-item .check{
+    color:var(--gold);font-size:16px;
+  }
+
+  .cta-btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    background:var(--gold);
+    color:var(--black);
+    font-weight:800;
+    font-size:15.5px;
+    letter-spacing:0.01em;
+    padding:17px 30px;
+    border-radius:10px;
+    border:none;
+    cursor:pointer;
+    transition:transform .25s ease, box-shadow .25s ease, background .25s ease;
+    box-shadow:0 8px 24px -8px rgba(245,179,33,0.5);
+  }
+  .cta-btn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 14px 32px -8px rgba(245,179,33,0.65);
+    background:var(--gold-soft);
+  }
+  .cta-btn.secondary{
+    background:transparent;
+    color:var(--gold);
+    border:1.5px solid rgba(245,179,33,0.45);
+    box-shadow:none;
+  }
+  .cta-btn.secondary:hover{
+    border-color:var(--gold);
+    background:rgba(245,179,33,0.06);
+  }
+  .cta-row{display:flex;align-items:center;gap:18px;flex-wrap:wrap;}
+  .countdown-note{
+    font-size:13px;color:var(--muted);
+    display:flex;align-items:center;gap:8px;
+  }
+  .countdown-note .dot{width:6px;height:6px;border-radius:50%;background:var(--gold);}
+
+  /* ===== Section headers ===== */
+  .sec-head{text-align:center;max-width:680px;margin:0 auto 52px;}
+  .sec-head h2{font-size:clamp(26px,4vw,38px);margin-bottom:14px;}
+  .sec-head p{color:var(--off);font-size:15.5px;}
+  .sec-eyebrow{display:block;margin-bottom:12px;}
+
+  /* ===== Problem cards ===== */
+  .problem-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:18px;
+  }
+  @media(max-width:900px){.problem-grid{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:520px){.problem-grid{grid-template-columns:1fr;}}
+  .problem-card{
+    background:var(--black-card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:28px 22px;
+    text-align:center;
+    transition:border-color .3s, transform .3s;
+  }
+  .problem-card:hover{border-color:rgba(245,179,33,0.4);transform:translateY(-4px);}
+  .problem-icon{
+    width:52px;height:52px;border-radius:50%;
+    background:rgba(230,88,74,0.1);
+    display:flex;align-items:center;justify-content:center;
+    margin:0 auto 16px;
+    font-size:22px;
+  }
+  .problem-card h3{font-family:var(--sans);font-size:15.5px;font-weight:700;color:var(--white);}
+
+  /* ===== Solution ===== */
+  .solution-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:22px;
+  }
+  @media(max-width:880px){.solution-grid{grid-template-columns:1fr;}}
+  .solution-card{
+    background:linear-gradient(160deg, var(--black-card), var(--black-soft));
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:32px 26px;
+  }
+  .solution-num{
+    font-family:var(--serif);
+    font-size:34px;color:var(--gold);
+    opacity:0.55;
+    margin-bottom:14px;
+  }
+  .solution-card h3{font-family:var(--sans);font-size:17px;margin-bottom:10px;color:var(--white);}
+  .solution-card p{font-size:14.5px;color:var(--off);}
+  .check-list{margin-top:16px;display:flex;flex-direction:column;gap:8px;}
+  .check-list li{list-style:none;display:flex;gap:8px;font-size:14px;color:var(--off);align-items:flex-start;}
+  .check-list li::before{content:"✓";color:var(--green);font-weight:700;flex-shrink:0;}
+
+  /* ===== Compound simulation ===== */
+  .sim-panel{
+    background:radial-gradient(circle at 30% 0%, rgba(245,179,33,0.1), transparent 60%), var(--black-card);
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:48px 36px;
+    text-align:center;
+  }
+  .sim-row{
+    display:flex;justify-content:center;gap:48px;flex-wrap:wrap;
+    margin-bottom:36px;
+  }
+  .sim-item{text-align:center;}
+  .sim-item .label{font-size:12.5px;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px;}
+  .sim-item .value{font-family:var(--serif);font-size:22px;color:var(--white);}
+  .sim-result-label{font-size:13.5px;color:var(--off);margin-bottom:10px;}
+  .sim-result{
+    font-family:var(--serif);
+    font-size:clamp(40px,8vw,68px);
+    color:var(--gold);
+    font-weight:700;
+    line-height:1;
+    margin-bottom:8px;
+  }
+  .sim-bar-wrap{
+    max-width:520px;margin:32px auto 0;
+    height:8px;border-radius:99px;
+    background:rgba(255,255,255,0.06);
+    overflow:hidden;
+  }
+  .sim-bar-fill{
+    height:100%;border-radius:99px;
+    background:linear-gradient(90deg, var(--gold-dim), var(--gold));
+    width:0%;
+    transition:width 1.8s cubic-bezier(.2,.8,.2,1);
+  }
+  .sim-disclaimer{
+    font-size:12px;color:var(--muted);margin-top:20px;max-width:480px;margin-left:auto;margin-right:auto;
+  }
+
+  /* ===== Table simulation ===== */
+  .sim-table-wrap{
+    border:1px solid var(--line);
+    border-radius:16px;
+    overflow:hidden;
+    background:var(--black-card);
+  }
+  table{width:100%;border-collapse:collapse;}
+  thead th{
+    background:rgba(245,179,33,0.08);
+    color:var(--gold-soft);
+    font-size:12.5px;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    text-align:left;
+    padding:16px 22px;
+    font-weight:700;
+  }
+  tbody td{
+    padding:18px 22px;
+    border-top:1px solid var(--line);
+    font-size:15px;
+  }
+  tbody td:first-child{color:var(--off);}
+  tbody td:last-child{font-family:var(--serif);color:var(--gold);font-weight:700;font-size:17px;}
+  .table-badge-wrap{text-align:center;margin-top:24px;}
+  .table-badge{
+    display:inline-block;
+    background:rgba(245,179,33,0.12);
+    border:1px solid rgba(245,179,33,0.35);
+    color:var(--gold-soft);
+    font-size:13px;font-weight:700;
+    padding:10px 20px;border-radius:999px;
+  }
+
+  /* ===== Bonus ===== */
+  .bonus-wrap{
+    display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;
+    background:linear-gradient(135deg, rgba(245,179,33,0.07), transparent);
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:44px;
+  }
+  @media(max-width:880px){.bonus-wrap{grid-template-columns:1fr;padding:28px;gap:28px;}}
+  .bonus-wrap img{border-radius:14px;}
+  .bonus-value{
+    font-family:var(--serif);font-size:30px;color:var(--gold);margin:14px 0 18px;
+  }
+
+  /* ===== Batch cards ===== */
+  .batch-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  @media(max-width:920px){.batch-grid{grid-template-columns:1fr;}}
+  .batch-card{
+    border-radius:18px;
+    padding:32px 26px;
+    border:1px solid var(--line);
+    background:var(--black-card);
+    position:relative;
+    display:flex;flex-direction:column;
+  }
+  .batch-card.open{
+    border-color:rgba(245,179,33,0.55);
+    background:linear-gradient(160deg, rgba(245,179,33,0.1), var(--black-card));
+    box-shadow:0 0 0 1px rgba(245,179,33,0.15), 0 20px 50px -20px rgba(245,179,33,0.35);
+  }
+  .batch-label-tag{
+    position:absolute;top:-12px;left:26px;
+    background:var(--gold);color:var(--black);
+    font-size:11.5px;font-weight:800;
+    padding:5px 12px;border-radius:999px;
+    animation:pulse-soft 2.4s ease-in-out infinite;
+  }
+  .batch-status{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:11.5px;font-weight:800;letter-spacing:0.06em;
+    padding:5px 12px;border-radius:999px;
+    margin-bottom:18px;width:fit-content;
+  }
+  .batch-status.closed{background:rgba(230,88,74,0.14);color:var(--red);}
+  .batch-status.open-now{background:rgba(245,179,33,0.16);color:var(--gold-soft);}
+  .batch-status.soon{background:rgba(255,255,255,0.07);color:var(--muted);}
+  .batch-card h3{font-family:var(--sans);font-size:13px;color:var(--muted);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:6px;}
+  .batch-price{font-family:var(--serif);font-size:30px;color:var(--white);margin-bottom:18px;}
+  .batch-meta{font-size:13.5px;color:var(--off);margin-bottom:6px;}
+  .batch-meta b{color:var(--white);}
+  .progress-track{
+    margin:16px 0;height:8px;border-radius:99px;background:rgba(255,255,255,0.07);overflow:hidden;
+  }
+  .progress-fill{
+    height:100%;border-radius:99px;background:linear-gradient(90deg, var(--gold-dim), var(--gold));width:0%;
+    transition:width 1.6s cubic-bezier(.2,.8,.2,1);
+  }
+  .batch-card .spacer{flex:1;}
+  .batch-btn{
+    display:block;text-align:center;
+    margin-top:18px;
+    padding:14px 18px;
+    border-radius:10px;
+    font-weight:700;font-size:14px;
+    cursor:pointer;border:none;
+  }
+  .batch-btn.disabled{background:rgba(255,255,255,0.05);color:var(--muted);}
+  .batch-btn.primary{background:var(--gold);color:var(--black);transition:transform .25s, box-shadow .25s;}
+  .batch-btn.primary:hover{transform:translateY(-2px);box-shadow:0 10px 26px -10px rgba(245,179,33,0.6);}
+  .batch-btn.ghost{background:transparent;border:1.5px solid rgba(255,255,255,0.18);color:var(--off);}
+  .batch-btn.ghost:hover{border-color:rgba(245,179,33,0.5);color:var(--gold-soft);}
+
+  /* ===== Why now ===== */
+  .why-list{
+    max-width:640px;margin:0 auto;
+    display:flex;flex-direction:column;gap:14px;
+  }
+  .why-item{
+    display:flex;gap:14px;align-items:flex-start;
+    background:var(--black-card);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:16px 20px;
+    font-size:15px;color:var(--off);
+  }
+  .why-item .ico{color:var(--gold);font-weight:800;flex-shrink:0;}
+  .why-item b{color:var(--white);}
+
+  /* ===== FAQ ===== */
+  .faq-item{
+    border-bottom:1px solid var(--line);
+  }
+  .faq-q{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:22px 4px;cursor:pointer;
+    font-size:15.5px;font-weight:600;color:var(--white);
+  }
+  .faq-q .plus{color:var(--gold);font-size:20px;transition:transform .3s;flex-shrink:0;margin-left:16px;}
+  .faq-item.active .plus{transform:rotate(45deg);}
+  .faq-a{
+    max-height:0;overflow:hidden;
+    transition:max-height .35s ease, opacity .35s ease, padding .35s ease;
+    opacity:0;
+    color:var(--off);font-size:14.5px;
+    padding:0 4px;
+  }
+  .faq-item.active .faq-a{max-height:200px;opacity:1;padding-bottom:22px;}
+
+  /* ===== Final CTA ===== */
+  .final-cta{
+    background:radial-gradient(ellipse 70% 60% at 50% 30%, rgba(245,179,33,0.16), transparent), var(--black-soft);
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    text-align:center;
+  }
+  .final-stats{
+    display:flex;justify-content:center;gap:40px;flex-wrap:wrap;
+    margin:30px 0 36px;
+  }
+  .final-stat .num{font-family:var(--serif);font-size:clamp(30px,5vw,44px);color:var(--gold);line-height:1;}
+  .final-stat .lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;margin-top:6px;}
+  .final-bar-wrap{max-width:480px;margin:0 auto 36px;height:10px;border-radius:99px;background:rgba(255,255,255,0.06);overflow:hidden;}
+  .final-bar-fill{height:100%;border-radius:99px;background:linear-gradient(90deg, var(--gold-dim), var(--gold));width:0%;transition:width 1.8s cubic-bezier(.2,.8,.2,1);}
+  .slot-big{
+    font-family:var(--serif);
+    font-size:clamp(48px,10vw,88px);
+    color:var(--gold);
+    line-height:1;
+    margin:8px 0 6px;
+  }
+  .slot-sub{font-size:13.5px;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:36px;}
+
+  /* ===== Footer ===== */
+  footer{
+    background:var(--black);
+    border-top:1px solid var(--line);
+    padding:48px 0 110px;
+    text-align:center;
+  }
+  footer .foot-logo{font-family:var(--serif);font-size:18px;color:var(--gold);margin-bottom:14px;letter-spacing:0.02em;}
+  footer p.disc{font-size:12px;color:var(--muted);max-width:560px;margin:0 auto 16px;line-height:1.6;}
+  footer .copy{font-size:12px;color:var(--muted);opacity:0.7;}
+  @media(min-width:769px){footer{padding-bottom:48px;}}
+
+  /* ===== Floating WhatsApp ===== */
+  .fab-wa{
+    position:fixed;
+    bottom:90px;right:20px;
+    z-index:60;
+    width:58px;height:58px;
+    border-radius:50%;
+    background:#25D366;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 10px 30px -8px rgba(37,211,102,0.6);
+    animation:wa-pulse 3.2s ease-in-out infinite;
+  }
+  @media(min-width:769px){.fab-wa{bottom:28px;}}
+  @keyframes wa-pulse{
+    0%,100%{box-shadow:0 10px 30px -8px rgba(37,211,102,0.6);}
+    50%{box-shadow:0 10px 30px -8px rgba(37,211,102,0.6), 0 0 0 8px rgba(37,211,102,0.12);}
+  }
+  .fab-wa svg{width:28px;height:28px;}
+  .fab-tooltip{
+    position:absolute;
+    right:68px;top:50%;transform:translateY(-50%);
+    background:var(--black-card);
+    border:1px solid var(--line);
+    color:var(--white);
+    font-size:12.5px;font-weight:600;
+    padding:8px 12px;border-radius:8px;
+    white-space:nowrap;
+    opacity:0;pointer-events:none;
+    transition:opacity .25s;
+  }
+  .fab-wa:hover .fab-tooltip{opacity:1;}
+
+  /* ===== Sticky mobile CTA ===== */
+  .sticky-mobile{
+    display:none;
+    position:fixed;bottom:0;left:0;right:0;
+    z-index:55;
+    background:rgba(11,11,11,0.95);
+    backdrop-filter:blur(10px);
+    border-top:1px solid var(--line);
+    padding:12px 16px;
+    align-items:center;justify-content:space-between;
+    gap:12px;
+  }
+  @media(max-width:768px){.sticky-mobile{display:flex;}}
+  .sticky-mobile .txt{font-size:13px;font-weight:700;color:var(--gold-soft);}
+  .sticky-mobile .cta-btn{padding:12px 20px;font-size:13.5px;}
+
+  /* ===== Modal ===== */
+  .modal-overlay{
+    position:fixed;inset:0;z-index:80;
+    background:rgba(0,0,0,0.7);
+    display:none;
+    align-items:center;justify-content:center;
+    padding:20px;
+    backdrop-filter:blur(4px);
+  }
+  .modal-overlay.show{display:flex;animation:fade-in .25s ease;}
+  @keyframes fade-in{from{opacity:0;}to{opacity:1;}}
+  .modal-box{
+    background:var(--black-card);
+    border:1px solid rgba(245,179,33,0.3);
+    border-radius:16px;
+    padding:36px 30px;
+    max-width:400px;
+    text-align:center;
+    box-shadow:0 30px 80px -20px rgba(0,0,0,0.6);
+  }
+  .modal-box h3{font-size:21px;margin-bottom:12px;color:var(--white);}
+  .modal-box p{font-size:14.5px;color:var(--off);margin-bottom:24px;}
+  .modal-box .cta-btn{width:100%;}
+
+  /* gold check icon shared */
+  .gold-check{color:var(--gold);font-weight:800;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap header-inner">
+    <img class="logo" src="https://cdn.scalev.com/uploads/1781410059/Z62ddrGHwKKc6wuxrCDbKA/1781410059621-Logo-Javahoney.webp" alt="JavaHoney.id">
+    <a href="https://wa.me/6282252345650" target="_blank" class="header-cta">Ambil Kuota</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="badge-pill reveal in">🔥 BATCH-2 RESMI DIBUKA</div>
+        <h1 class="reveal in">Jadi Mitra PACE JavaHoney <span class="accent">Tanpa Ribet</span> Jualan & Kirim Barang</h1>
+        <p class="sub reveal in reveal-delay-1">Cukup siapkan modal sekali di awal. Tim JavaHoney yang mengelola iklan, customer service, packing, dan pengiriman. Anda fokus menikmati potensi pertumbuhan bisnis melalui sistem Compound Effect.</p>
+
+        <div class="social-proof-badge reveal in reveal-delay-1">
+          <span>🔥 <b>8 dari 20</b> Slot Batch-2 Sudah Terisi</span>
+          <span>⏳ Tersisa <b>12 Slot</b> Lagi</span>
+          <span>📅 Periode Batch-2 <b>Mei – Juni 2026</b></span>
+        </div>
+
+        <div class="stat-list reveal in reveal-delay-2">
+          <div class="stat-item"><span class="check">✓</span> Modal Program Rp 7.500.000</div>
+          <div class="stat-item"><span class="check">✓</span> Target Growth 1% Per Hari</div>
+          <div class="stat-item"><span class="check">✓</span> Potensi 37,78x Dalam 1 Tahun</div>
+        </div>
+
+        <div class="cta-row reveal in reveal-delay-3">
+          <a href="https://wa.me/6282252345650" target="_blank" class="cta-btn">AMBIL KUOTA BATCH-2</a>
+          <div class="countdown-note"><span class="dot"></span> Batch-2 Mei – Juni 2026</div>
+        </div>
+      </div>
+      <div class="hero-media reveal in reveal-delay-1">
+        <img src="https://cdn.scalev.com/uploads/1781595078/n7BNT7OSUlUuLxzFiEUf1g/1781595078396-4.webp" alt="JavaHoney PACE">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="section-pad">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow sec-eyebrow">Masalah Umum</span>
+      <h2>Pernah Mengalami Hal Ini Saat Menjadi Agen?</h2>
+    </div>
+    <div class="problem-grid">
+      <div class="problem-card reveal reveal-delay-1">
+        <div class="problem-icon">📦</div>
+        <h3>Stok Menumpuk & Tidak Laku</h3>
+      </div>
+      <div class="problem-card reveal reveal-delay-2">
+        <div class="problem-icon">💸</div>
+        <h3>Boncos Iklan</h3>
+      </div>
+      <div class="problem-card reveal reveal-delay-3">
+        <div class="problem-icon">🧾</div>
+        <h3>Ribet Packing & Pengiriman</h3>
+      </div>
+      <div class="problem-card reveal reveal-delay-4">
+        <div class="problem-icon">📉</div>
+        <h3>Sulit Scale Up Penjualan</h3>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section class="section-pad" style="background:var(--black-soft);">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow sec-eyebrow">Cara Kami Bekerja</span>
+      <h2>Solusinya: PACE 2026</h2>
+      <p>Model kemitraan baru yang memungkinkan mitra fokus pada pertumbuhan, sementara operasional dikelola oleh tim pusat.</p>
+    </div>
+    <div class="solution-grid">
+      <div class="solution-card reveal reveal-delay-1">
+        <div class="solution-num">01</div>
+        <h3>Mitra Sebagai Investor Pertumbuhan</h3>
+        <p>Dana Rp 7.500.000 digunakan untuk pembelian produk dan pengembangan pemasaran.</p>
+      </div>
+      <div class="solution-card reveal reveal-delay-2">
+        <div class="solution-num">02</div>
+        <h3>Tim JavaHoney Sebagai Pengelola</h3>
+        <p>Tim pusat menangani iklan, customer service, packing, hingga pengiriman.</p>
+      </div>
+      <div class="solution-card reveal reveal-delay-3">
+        <div class="solution-num">03</div>
+        <h3>Compound Effect Strategy</h3>
+        <p>Profit terus diputar untuk memperbesar kapasitas iklan dan penjualan.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPOUND SIMULATION -->
+<section class="section-pad">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow sec-eyebrow">Simulasi Matematis</span>
+      <h2>Simulasi Kekuatan Compound Effect</h2>
+      <p>Lihat bagaimana pertumbuhan konsisten 1% per hari dapat menghasilkan efek eksponensial dalam jangka panjang.</p>
+    </div>
+    <div class="sim-panel reveal">
+      <div class="sim-row">
+        <div class="sim-item"><div class="label">Modal Awal</div><div class="value">Rp 5.000.000</div></div>
+        <div class="sim-item"><div class="label">Growth</div><div class="value">1% / Hari</div></div>
+        <div class="sim-item"><div class="label">Durasi</div><div class="value">365 Hari</div></div>
+      </div>
+      <div class="sim-result-label">Hasil Simulasi</div>
+      <div class="sim-result" id="countUpResult">Rp 0</div>
+      <div class="sim-bar-wrap"><div class="sim-bar-fill" id="simBar"></div></div>
+      <p class="sim-disclaimer">Angka merupakan simulasi matematis berdasarkan target pertumbuhan 1% per hari dan bukan jaminan keuntungan.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TABLE SIMULATION -->
+<section class="section-pad" style="background:var(--black-soft);">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow sec-eyebrow">Proyeksi Bertahap</span>
+      <h2>Tabel Simulasi Pertumbuhan</h2>
+    </div>
+    <div class="sim-table-wrap reveal">
+      <table>
+        <thead><tr><th>Periode</th><th>Estimasi Nilai</th></tr></thead>
+        <tbody>
+          <tr><td>Bulan 1</td><td>Rp 6.800.000</td></tr>
+          <tr><td>Bulan 3</td><td>Rp 12.300.000</td></tr>
+          <tr><td>Bulan 6</td><td>Rp 30.600.000</td></tr>
+          <tr><td>Bulan 12</td><td>Rp 188.900.000</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="table-badge-wrap reveal"><span class="table-badge">Target 37,78x Pertumbuhan</span></div>
+  </div>
+</section>
+
+<!-- BONUS -->
+<section class="section-pad">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow sec-eyebrow">Risk Free Mechanism</span>
+      <h2>Tetap Dapat Bonus Produk Bernilai Tinggi</h2>
+    </div>
+    <div class="bonus-wrap reveal">
+      <img src="https://cdn.scalev.com/uploads/1781596650/OwPXD_WAkBSk-E-_kTEhUA/1781596650160-Bonus-Madu-3L-Perbulan.webp" alt="Bonus Madu 3 Liter Per Bulan">
+      <div>
+        <p style="color:var(--off);font-size:15px;margin-bottom:6px;">Sebagai Mitra PACE Batch-2, Anda berhak mendapatkan bonus produk JavaHoney sebanyak 3 Liter setiap bulan selama 12 bulan.</p>
+        <div class="bonus-value">Nilai Bonus Rp 10.404.000+</div>
+        <ul class="check-list">
+          <li>3 Liter Produk Setiap Bulan</li>
+          <li>Total 36 Liter Dalam 1 Tahun</li>
+          <li>Nilai Bonus Rp 10.404.000+</li>
+          <li>Tetap Diperoleh Selama Program Berjalan</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BATCH STATUS -->
+<section class="section-pad" id="batchSection" style="background:var(--black-soft);">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow sec-eyebrow">Kuota Program</span>
+      <h2>Status Batch Program</h2>
+    </div>
+    <div class="batch-grid">
+
+      <div class="batch-card reveal reveal-delay-1">
+        <h3>Batch-1</h3>
+        <div class="batch-price">Rp 5.000.000</div>
+        <span class="batch-status closed">CLOSED</span>
+        <div class="batch-meta">Kuota: <b>20/20 Terisi</b></div>
+        <div class="progress-track"><div class="progress-fill" data-fill="100" style="background:linear-gradient(90deg, #7a2b24, var(--red));"></div></div>
+        <div class="spacer"></div>
+        <button class="batch-btn disabled" onclick="openModal()">BATCH-1 CLOSED</button>
+      </div>
+
+      <div class="batch-card open reveal reveal-delay-2" id="batch2Card">
+        <span class="batch-label-tag">🔥 Batch Aktif Saat Ini</span>
+        <h3>Batch-2</h3>
+        <div class="batch-price">Rp 7.500.000</div>
+        <span class="batch-status open-now">OPEN NOW</span>
+        <div class="batch-meta">Periode: <b>Mei – Juni 2026</b></div>
+        <div class="batch-meta">8 Orang Sudah Bergabung · Tersisa <b>12 Orang</b></div>
+        <div class="progress-track"><div class="progress-fill" data-fill="40"></div></div>
+        <div class="spacer"></div>
+        <a class="batch-btn primary" target="_blank" href="https://javahoney.id/checkout/new?p%5B0%5D%5Bid%5D=P-Z1cKR9t&p%5B0%5D%5Bv%5D=0%3A2&p%5B0%5D%5Bc%5D=1">AMBIL SLOT BATCH-2</a>
+      </div>
+
+      <div class="batch-card reveal reveal-delay-3">
+        <h3>Batch-3</h3>
+        <div class="batch-price">Rp 10.000.000</div>
+        <span class="batch-status soon">COMING SOON</span>
+        <div class="batch-meta">Periode: <b>Setelah Batch-2 Penuh</b></div>
+        <div class="spacer"></div>
+        <a class="batch-btn ghost" target="_blank" href="https://javahoney.id/checkout/new?p%5B0%5D%5Bid%5D=P-Z1cKR9t&p%5B0%5D%5Bv%5D=0%3A3&p%5B0%5D%5Bc%5D=1">MASUK WAITING LIST</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- WHY NOW -->
+<section class="section-pad">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow sec-eyebrow">Pertimbangan</span>
+      <h2>Mengapa Bergabung di Batch-2?</h2>
+    </div>
+    <div class="why-list">
+      <div class="why-item reveal reveal-delay-1"><span class="ico">✓</span><span>Kuota <b>Terbatas</b></span></div>
+      <div class="why-item reveal reveal-delay-1"><span class="ico">✓</span><span>Hanya Tersisa <b>12 Orang</b></span></div>
+      <div class="why-item reveal reveal-delay-2"><span class="ico">✓</span><span>Harga Batch-2 Masih <b>Rp 7,5 Juta</b></span></div>
+      <div class="why-item reveal reveal-delay-2"><span class="ico">✓</span><span>Batch-3 Akan Naik Menjadi <b>Rp 10 Juta</b></span></div>
+      <div class="why-item reveal reveal-delay-3"><span class="ico">✓</span><span>Posisi Lebih Awal Berpotensi Mendapat <b>Pertumbuhan Lebih Cepat</b></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section-pad" style="background:var(--black-soft);">
+  <div class="wrap" style="max-width:760px;">
+    <div class="sec-head reveal">
+      <span class="eyebrow sec-eyebrow">Pertanyaan Umum</span>
+      <h2>FAQ</h2>
+    </div>
+    <div class="reveal">
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Apakah modal bisa ditarik? <span class="plus">+</span></div>
+        <div class="faq-a">Modal program dikunci selama periode program berjalan.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Apakah profit dijamin? <span class="plus">+</span></div>
+        <div class="faq-a">Tidak. Semua hasil bergantung pada performa penjualan dan kondisi pasar.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Siapa yang menjalankan iklan? <span class="plus">+</span></div>
+        <div class="faq-a">Tim JavaHoney.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Apakah saya perlu packing sendiri? <span class="plus">+</span></div>
+        <div class="faq-a">Tidak. Semua operasional ditangani tim pusat.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Berapa bonus produk yang diterima? <span class="plus">+</span></div>
+        <div class="faq-a">3 Liter per bulan selama 12 bulan.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta section-pad">
+  <div class="wrap">
+    <span class="eyebrow reveal">Batch-2 Sudah Dibuka</span>
+    <h2 class="reveal" style="margin-top:10px;font-size:clamp(26px,4.5vw,38px);">Batch-2 Sedang Berjalan</h2>
+    <p class="reveal" style="color:var(--off);max-width:520px;margin:14px auto 0;">Kesempatan bergabung pada harga Rp 7.500.000 sebelum Batch-3 dibuka dengan nominal Rp 10.000.000.</p>
+
+    <div class="final-stats reveal">
+      <div class="final-stat"><div class="num" id="statTotal">0</div><div class="lbl">Slot Total</div></div>
+      <div class="final-stat"><div class="num" id="statFilled">0</div><div class="lbl">Sudah Terisi</div></div>
+      <div class="final-stat"><div class="num" id="statLeft">0</div><div class="lbl">Slot Tersisa</div></div>
+    </div>
+    <div class="final-bar-wrap"><div class="final-bar-fill" data-fill="40" id="finalBar"></div></div>
+
+    <div class="slot-big reveal">12 SLOT TERSISA</div>
+    <div class="slot-sub reveal">dari 20 Total Mitra</div>
+
+    <a href="https://javahoney.id/checkout/new?p%5B0%5D%5Bid%5D=P-Z1cKR9t&p%5B0%5D%5Bv%5D=0%3A2&p%5B0%5D%5Bc%5D=1" target="_blank" class="cta-btn reveal">AMBIL SLOT BATCH-2 SEKARANG</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-logo">PACE JVHNY 2026</div>
+    <p class="disc">Seluruh simulasi merupakan ilustrasi matematis berdasarkan target pertumbuhan. Hasil aktual dapat berbeda karena faktor pasar, operasional, dan performa penjualan. Setiap bentuk usaha memiliki risiko dan tidak ada jaminan keuntungan.</p>
+    <p class="copy">© 2026 JavaHoney.id</p>
+  </div>
+</footer>
+
+<!-- Sticky mobile CTA -->
+<div class="sticky-mobile">
+  <span class="txt">🔥 Tersisa 12 Slot Batch-2</span>
+  <a class="cta-btn" target="_blank" href="https://javahoney.id/checkout/new?p%5B0%5D%5Bid%5D=P-Z1cKR9t&p%5B0%5D%5Bv%5D=0%3A2&p%5B0%5D%5Bc%5D=1">Gabung Sekarang</a>
+</div>
+
+<!-- Floating WhatsApp -->
+<a class="fab-wa" target="_blank" href="https://wa.me/6282252345650?text=Halo%20CS%20Nina%2C%20saya%20ingin%20mendapatkan%20informasi%20Program%20PACE%20Batch-2%20JavaHoney">
+  <span class="fab-tooltip">CS Nina</span>
+  <svg viewBox="0 0 24 24" fill="white"><path d="M17.6 6.32A8.86 8.86 0 0 0 12.05 4a8.93 8.93 0 0 0-7.73 13.4L3 21l3.7-1.27A8.9 8.9 0 0 0 12.06 21 8.94 8.94 0 0 0 17.6 6.32ZM12.06 19.4a7.4 7.4 0 0 1-3.78-1.04l-.27-.16-2.18.75.73-2.13-.18-.28a7.42 7.42 0 1 1 13.78-3.91 7.43 7.43 0 0 1-7.4 6.77Zm4.08-5.56c-.22-.11-1.31-.65-1.51-.72-.2-.08-.35-.11-.5.11-.15.22-.57.72-.7.87-.13.15-.26.16-.48.06-.22-.11-1.32-.49-2.13-1.62-.66-.91-1.1-1.84-1.23-2.06-.13-.22-.01-.34.1-.45.1-.1.22-.27.33-.4.11-.13.15-.22.22-.37.07-.15.04-.28-.03-.4-.07-.11-.5-1.21-.68-1.65-.18-.43-.36-.37-.5-.38-.13-.01-.28-.01-.43-.01-.15 0-.39.06-.6.27-.21.22-.81.79-.81 1.92 0 1.13.83 2.23.94 2.38.11.15 1.55 2.36 3.76 3.22 2.21.86 2.21.58 2.61.54.4-.04 1.3-.53 1.49-1.05.18-.51.18-.95.13-1.05-.06-.1-.2-.16-.42-.27Z"/></svg>
+</a>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box">
+    <h3>Batch-1 Sudah Ditutup</h3>
+    <p>Seluruh kuota Batch-1 telah terisi penuh. Silakan bergabung di Batch-2 yang saat ini masih tersedia.</p>
+    <button class="cta-btn" onclick="closeModalAndScroll()">Lihat Batch-2</button>
+  </div>
+</div>
+
+<script>
+  // Reveal on scroll
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  },{threshold:0.15});
+  revealEls.forEach(el=>io.observe(el));
+
+  // Progress bars + final stats trigger on view
+  function animateFill(el){
+    const fill = el.getAttribute('data-fill');
+    el.style.width = fill + '%';
+  }
+  const fillObserver = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ animateFill(e.target); fillObserver.unobserve(e.target); }
+    });
+  },{threshold:0.4});
+  document.querySelectorAll('[data-fill]').forEach(el=>fillObserver.observe(el));
+
+  // Count up function
+  function countUp(el, target, duration, prefix, isCurrency){
+    let startTime = null;
+    function step(ts){
+      if(!startTime) startTime = ts;
+      const progress = Math.min((ts-startTime)/duration, 1);
+      const eased = 1 - Math.pow(1-progress, 3);
+      const val = Math.floor(eased*target);
+      el.textContent = prefix + val.toLocaleString('id-ID');
+      if(progress < 1) requestAnimationFrame(step);
+      else el.textContent = prefix + target.toLocaleString('id-ID');
+    }
+    requestAnimationFrame(step);
+  }
+
+  // Trigger sim result count-up
+  const simResultEl = document.getElementById('countUpResult');
+  const simObserver = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        countUp(simResultEl, 188900000, 1800, 'Rp ');
+        simObserver.unobserve(e.target);
+      }
+    });
+  },{threshold:0.4});
+  simObserver.observe(simResultEl);
+
+  // Final stats count-up
+  const statTotal = document.getElementById('statTotal');
+  const statFilled = document.getElementById('statFilled');
+  const statLeft = document.getElementById('statLeft');
+  const finalStatsObserver = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        countUp(statTotal, 20, 1000, '');
+        countUp(statFilled, 8, 1000, '');
+        countUp(statLeft, 12, 1000, '');
+        finalStatsObserver.unobserve(e.target);
+      }
+    });
+  },{threshold:0.4});
+  finalStatsObserver.observe(statTotal);
+
+  // FAQ accordion
+  function toggleFaq(headerEl){
+    const item = headerEl.parentElement;
+    const wasActive = item.classList.contains('active');
+    document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('active'));
+    if(!wasActive) item.classList.add('active');
+  }
+
+  // Modal
+  function openModal(){
+    document.getElementById('modalOverlay').classList.add('show');
+  }
+  function closeModalAndScroll(){
+    document.getElementById('modalOverlay').classList.remove('show');
+    document.getElementById('batch2Card').scrollIntoView({behavior:'smooth', block:'center'});
+  }
+  document.getElementById('modalOverlay').addEventListener('click', function(e){
+    if(e.target === this) this.classList.remove('show');
+  });
+</script>
+
+</body>
+</html>
